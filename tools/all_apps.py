@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The release `catalog` of coffeexcoding-MY/TA: what a car sees when its owner adds the source `coffeexcoding-MY/TA` in another Store.
+"""The release `catalog` of test-bmw/TA: what a car sees when its owner adds the source `test-bmw/TA` in another Store.
 
   python3 tools/all_apps.py <out> [--from DIR]     <out>/catalog.json (and the icons); exit 3: nothing changed since the one published
 
