@@ -1,0 +1,1202 @@
+{
+  "id": "bcs-nav-map",
+  "kind": "tool",
+  "version": "0.21.21",
+  "license": "GPL-3.0-or-later",
+  "title": "BCS NAV Map",
+  "description": "BCS's own phone-map-on-cluster tool (from Robert Nisipeanu's waze-on-cluster, GPL): the CarPlay / Android Auto map and turn card on the cluster and HUD. Installed with BCS NAV, controlled from it",
+  "requires": {
+    "mgu-deploy": "0.8.35",
+    "bcs-nav-render": "0.10.0"
+  },
+  "uninstallable": true,
+  "mguHmi": [
+    "ID7"
+  ],
+  "activate": [
+    "node",
+    "patchd.js",
+    "activate"
+  ],
+  "deactivate": [
+    "node",
+    "patchd.js",
+    "deactivate"
+  ],
+  "build": [
+    "make",
+    "target"
+  ],
+  "files": [
+    {
+      "path": "bcs-nav-map",
+      "from": "build/target/bcs-nav-map",
+      "mode": "0755"
+    },
+    {
+      "path": "woc-aa-relays",
+      "from": "build/target/woc-aa-relays",
+      "mode": "0755"
+    },
+    {
+      "path": "woc-recovery",
+      "from": "build/target/woc-recovery",
+      "mode": "0755"
+    },
+    {
+      "path": "woc-journal",
+      "from": "build/target/woc-journal",
+      "mode": "0755"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES",
+      "from": "daemon/THIRD_PARTY_NOTICES",
+      "mode": "0644"
+    },
+    {
+      "path": "bcs-nav-map.conf",
+      "from": "bcs-nav-map.conf",
+      "mode": "0644"
+    },
+    {
+      "path": "carplay_patch.js",
+      "from": "patch/carplay_patch.js",
+      "mode": "0644"
+    },
+    {
+      "path": "carplay_locate.js",
+      "from": "patch/carplay_locate.js",
+      "mode": "0644"
+    },
+    {
+      "path": "cinemo_view_locate.js",
+      "from": "patch/cinemo_view_locate.js",
+      "mode": "0644"
+    },
+    {
+      "path": "safe_area.js",
+      "from": "patch/safe_area.js",
+      "mode": "0644"
+    },
+    {
+      "path": "aapd_patch.js",
+      "from": "patch/aapd_patch.js",
+      "mode": "0644"
+    },
+    {
+      "path": "aapd_locate.js",
+      "from": "patch/aapd_locate.js",
+      "mode": "0644"
+    },
+    {
+      "path": "x86_flow.js",
+      "from": "patch/x86_flow.js",
+      "mode": "0644"
+    },
+    {
+      "path": "aapd_conf.js",
+      "from": "patch/aapd_conf.js",
+      "mode": "0644"
+    },
+    {
+      "path": "coding.js",
+      "from": "patch/coding.js",
+      "mode": "0644"
+    },
+    {
+      "path": "patchd.js",
+      "from": "patch/patchd.js",
+      "mode": "0644"
+    },
+    {
+      "path": "recovery.js",
+      "from": "patch/recovery.js",
+      "mode": "0644"
+    },
+    {
+      "path": "inmem.js",
+      "from": "patch/inmem.js",
+      "mode": "0644"
+    },
+    {
+      "path": "libwocpatch.so",
+      "from": "build/target/libwocpatch.so",
+      "mode": "0644"
+    },
+    {
+      "path": "patch_record.js",
+      "from": "patch/patch_record.js",
+      "mode": "0644"
+    },
+    {
+      "path": "patch_report.js",
+      "from": "patch/patch_report.js",
+      "mode": "0644"
+    },
+    {
+      "path": "file_mode.js",
+      "from": "patch/file_mode.js",
+      "mode": "0644"
+    },
+    {
+      "path": "remount_lock.js",
+      "from": "patch/remount_lock.js",
+      "mode": "0644"
+    },
+    {
+      "path": "recmgr_list.js",
+      "from": "patch/recmgr_list.js",
+      "mode": "0644"
+    },
+    {
+      "path": "head_unit.js",
+      "from": "patch/head_unit.js",
+      "mode": "0644"
+    },
+    {
+      "path": "boot_id.js",
+      "from": "patch/boot_id.js",
+      "mode": "0644"
+    },
+    {
+      "path": "shutdown_mark.sh",
+      "from": "patch/shutdown_mark.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "woc-patch.sh",
+      "from": "patch/woc-patch.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "dlt_capture.js",
+      "from": "patch/dlt_capture.js",
+      "mode": "0644"
+    },
+    {
+      "path": "journal_keep.js",
+      "from": "patch/journal_keep.js",
+      "mode": "0644"
+    },
+    {
+      "path": "logs.js",
+      "from": "patch/logs.js",
+      "mode": "0644"
+    },
+    {
+      "path": "hudguide.js",
+      "from": "patch/hudguide.js",
+      "mode": "0644"
+    },
+    {
+      "path": "pmg_schema.js",
+      "from": "patch/pmg_schema.js",
+      "mode": "0644"
+    },
+    {
+      "path": "speedd.js",
+      "from": "patch/speedd.js",
+      "mode": "0644"
+    },
+    {
+      "path": "bcs_report.js",
+      "from": "patch/bcs_report.js",
+      "mode": "0644"
+    },
+    {
+      "path": "component.json",
+      "from": "component.json",
+      "mode": "0644"
+    },
+    {
+      "path": "logs_fw.js",
+      "from": "patch/logs_fw.js",
+      "mode": "0644"
+    },
+    {
+      "path": "logs_extra.js",
+      "from": "patch/logs_extra.js",
+      "mode": "0644"
+    },
+    {
+      "path": "wifi_band.js",
+      "from": "patch/wifi_band.js",
+      "mode": "0644"
+    },
+    {
+      "path": "projection.js",
+      "from": "patch/projection.js",
+      "mode": "0644"
+    },
+    {
+      "path": "group_dir.js",
+      "from": "patch/group_dir.js",
+      "mode": "0644"
+    },
+    {
+      "path": "collect-logs.sh",
+      "from": "tools/collect-logs.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "LICENSE",
+      "from": "LICENSE",
+      "mode": "0644"
+    },
+    {
+      "path": "LICENSE-Apache-2.0.txt",
+      "from": "LICENSES/Apache-2.0.txt",
+      "mode": "0644"
+    },
+    {
+      "path": "LICENSE-OFL-1.1.txt",
+      "from": "LICENSES/OFL-1.1.txt",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-ko.font",
+      "from": "fonts/card-ko.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-ja.font",
+      "from": "fonts/card-ja.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-zh-hans.font",
+      "from": "fonts/card-zh-hans.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-zh-hant.font",
+      "from": "fonts/card-zh-hant.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-he.font",
+      "from": "fonts/card-he.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-ar.font",
+      "from": "fonts/card-ar.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-th.font",
+      "from": "fonts/card-th.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-ka.font",
+      "from": "fonts/card-ka.font",
+      "mode": "0644"
+    },
+    {
+      "path": "fonts/card-hy.font",
+      "from": "fonts/card-hy.font",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-0,5km-1.pgm",
+      "from": "hud-templates/dist-0,5km-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-0123456789-1.pgm",
+      "from": "hud-templates/dist-0123456789-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-u7c73u516cu91ccu5c3au5343-1.pgm",
+      "from": "hud-templates/dist-u7c73u516cu91ccu5c3au5343-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u516c-1.pgm",
+      "from": "hud-templates/str-u516c-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u5206-1.pgm",
+      "from": "hud-templates/str-u5206-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u5343-1.pgm",
+      "from": "hud-templates/str-u5343-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u5c3a-1.pgm",
+      "from": "hud-templates/str-u5c3a-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u7c73-1.pgm",
+      "from": "hud-templates/str-u7c73-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u91cc-1.pgm",
+      "from": "hud-templates/str-u91cc-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-1.5km-1.pgm",
+      "from": "hud-templates/dist-1.5km-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-ft-1.pgm",
+      "from": "hud-templates/dist-ft-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-km-1.pgm",
+      "from": "hud-templates/dist-km-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-m-1.pgm",
+      "from": "hud-templates/dist-m-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/dist-mi-1.pgm",
+      "from": "hud-templates/dist-mi-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0027-1.pgm",
+      "from": "hud-templates/str-u0027-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u002d-1.pgm",
+      "from": "hud-templates/str-u002d-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u002e-1.pgm",
+      "from": "hud-templates/str-u002e-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u002f-1.pgm",
+      "from": "hud-templates/str-u002f-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0030-1.pgm",
+      "from": "hud-templates/str-u0030-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0031-1.pgm",
+      "from": "hud-templates/str-u0031-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0032-1.pgm",
+      "from": "hud-templates/str-u0032-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0033-1.pgm",
+      "from": "hud-templates/str-u0033-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0034-1.pgm",
+      "from": "hud-templates/str-u0034-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0035-1.pgm",
+      "from": "hud-templates/str-u0035-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0036-1.pgm",
+      "from": "hud-templates/str-u0036-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0037-1.pgm",
+      "from": "hud-templates/str-u0037-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0038-1.pgm",
+      "from": "hud-templates/str-u0038-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0039-1.pgm",
+      "from": "hud-templates/str-u0039-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0041-1.pgm",
+      "from": "hud-templates/str-u0041-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0042-1.pgm",
+      "from": "hud-templates/str-u0042-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0043-1.pgm",
+      "from": "hud-templates/str-u0043-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0044-1.pgm",
+      "from": "hud-templates/str-u0044-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0045-1.pgm",
+      "from": "hud-templates/str-u0045-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0046-1.pgm",
+      "from": "hud-templates/str-u0046-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0047-1.pgm",
+      "from": "hud-templates/str-u0047-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0048-1.pgm",
+      "from": "hud-templates/str-u0048-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0049-1.pgm",
+      "from": "hud-templates/str-u0049-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u004a-1.pgm",
+      "from": "hud-templates/str-u004a-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u004b-1.pgm",
+      "from": "hud-templates/str-u004b-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u004c-1.pgm",
+      "from": "hud-templates/str-u004c-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u004d-1.pgm",
+      "from": "hud-templates/str-u004d-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u004e-1.pgm",
+      "from": "hud-templates/str-u004e-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u004f-1.pgm",
+      "from": "hud-templates/str-u004f-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0050-1.pgm",
+      "from": "hud-templates/str-u0050-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0051-1.pgm",
+      "from": "hud-templates/str-u0051-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0052-1.pgm",
+      "from": "hud-templates/str-u0052-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0053-1.pgm",
+      "from": "hud-templates/str-u0053-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0054-1.pgm",
+      "from": "hud-templates/str-u0054-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0055-1.pgm",
+      "from": "hud-templates/str-u0055-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0056-1.pgm",
+      "from": "hud-templates/str-u0056-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0057-1.pgm",
+      "from": "hud-templates/str-u0057-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0058-1.pgm",
+      "from": "hud-templates/str-u0058-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0059-1.pgm",
+      "from": "hud-templates/str-u0059-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u005a-1.pgm",
+      "from": "hud-templates/str-u005a-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0061-1.pgm",
+      "from": "hud-templates/str-u0061-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0062-1.pgm",
+      "from": "hud-templates/str-u0062-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0063-1.pgm",
+      "from": "hud-templates/str-u0063-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0064-1.pgm",
+      "from": "hud-templates/str-u0064-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0065-1.pgm",
+      "from": "hud-templates/str-u0065-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0066-1.pgm",
+      "from": "hud-templates/str-u0066-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0067-1.pgm",
+      "from": "hud-templates/str-u0067-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0068-1.pgm",
+      "from": "hud-templates/str-u0068-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0069-1.pgm",
+      "from": "hud-templates/str-u0069-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u006a-1.pgm",
+      "from": "hud-templates/str-u006a-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u006b-1.pgm",
+      "from": "hud-templates/str-u006b-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u006c-1.pgm",
+      "from": "hud-templates/str-u006c-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u006d-1.pgm",
+      "from": "hud-templates/str-u006d-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u006e-1.pgm",
+      "from": "hud-templates/str-u006e-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u006f-1.pgm",
+      "from": "hud-templates/str-u006f-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0070-1.pgm",
+      "from": "hud-templates/str-u0070-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0071-1.pgm",
+      "from": "hud-templates/str-u0071-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0072-1.pgm",
+      "from": "hud-templates/str-u0072-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0073-1.pgm",
+      "from": "hud-templates/str-u0073-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0074-1.pgm",
+      "from": "hud-templates/str-u0074-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0075-1.pgm",
+      "from": "hud-templates/str-u0075-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0076-1.pgm",
+      "from": "hud-templates/str-u0076-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0077-1.pgm",
+      "from": "hud-templates/str-u0077-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0078-1.pgm",
+      "from": "hud-templates/str-u0078-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0079-1.pgm",
+      "from": "hud-templates/str-u0079-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u007a-1.pgm",
+      "from": "hud-templates/str-u007a-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c0-1.pgm",
+      "from": "hud-templates/str-u00c0-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c1-1.pgm",
+      "from": "hud-templates/str-u00c1-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c2-1.pgm",
+      "from": "hud-templates/str-u00c2-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c3-1.pgm",
+      "from": "hud-templates/str-u00c3-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c4-1.pgm",
+      "from": "hud-templates/str-u00c4-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c5-1.pgm",
+      "from": "hud-templates/str-u00c5-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c6-1.pgm",
+      "from": "hud-templates/str-u00c6-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c7-1.pgm",
+      "from": "hud-templates/str-u00c7-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c8-1.pgm",
+      "from": "hud-templates/str-u00c8-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00c9-1.pgm",
+      "from": "hud-templates/str-u00c9-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ca-1.pgm",
+      "from": "hud-templates/str-u00ca-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00cb-1.pgm",
+      "from": "hud-templates/str-u00cb-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00cc-1.pgm",
+      "from": "hud-templates/str-u00cc-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00cd-1.pgm",
+      "from": "hud-templates/str-u00cd-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ce-1.pgm",
+      "from": "hud-templates/str-u00ce-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00cf-1.pgm",
+      "from": "hud-templates/str-u00cf-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d0-1.pgm",
+      "from": "hud-templates/str-u00d0-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d1-1.pgm",
+      "from": "hud-templates/str-u00d1-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d2-1.pgm",
+      "from": "hud-templates/str-u00d2-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d3-1.pgm",
+      "from": "hud-templates/str-u00d3-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d4-1.pgm",
+      "from": "hud-templates/str-u00d4-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d5-1.pgm",
+      "from": "hud-templates/str-u00d5-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d6-1.pgm",
+      "from": "hud-templates/str-u00d6-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d8-1.pgm",
+      "from": "hud-templates/str-u00d8-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00d9-1.pgm",
+      "from": "hud-templates/str-u00d9-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00da-1.pgm",
+      "from": "hud-templates/str-u00da-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00db-1.pgm",
+      "from": "hud-templates/str-u00db-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00dc-1.pgm",
+      "from": "hud-templates/str-u00dc-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00dd-1.pgm",
+      "from": "hud-templates/str-u00dd-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00de-1.pgm",
+      "from": "hud-templates/str-u00de-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00df-1.pgm",
+      "from": "hud-templates/str-u00df-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e0-1.pgm",
+      "from": "hud-templates/str-u00e0-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e1-1.pgm",
+      "from": "hud-templates/str-u00e1-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e2-1.pgm",
+      "from": "hud-templates/str-u00e2-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e3-1.pgm",
+      "from": "hud-templates/str-u00e3-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e4-1.pgm",
+      "from": "hud-templates/str-u00e4-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e5-1.pgm",
+      "from": "hud-templates/str-u00e5-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e6-1.pgm",
+      "from": "hud-templates/str-u00e6-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e7-1.pgm",
+      "from": "hud-templates/str-u00e7-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e8-1.pgm",
+      "from": "hud-templates/str-u00e8-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00e9-1.pgm",
+      "from": "hud-templates/str-u00e9-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ea-1.pgm",
+      "from": "hud-templates/str-u00ea-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00eb-1.pgm",
+      "from": "hud-templates/str-u00eb-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ec-1.pgm",
+      "from": "hud-templates/str-u00ec-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ed-1.pgm",
+      "from": "hud-templates/str-u00ed-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ee-1.pgm",
+      "from": "hud-templates/str-u00ee-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ef-1.pgm",
+      "from": "hud-templates/str-u00ef-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f0-1.pgm",
+      "from": "hud-templates/str-u00f0-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f1-1.pgm",
+      "from": "hud-templates/str-u00f1-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f2-1.pgm",
+      "from": "hud-templates/str-u00f2-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f3-1.pgm",
+      "from": "hud-templates/str-u00f3-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f4-1.pgm",
+      "from": "hud-templates/str-u00f4-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f5-1.pgm",
+      "from": "hud-templates/str-u00f5-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f6-1.pgm",
+      "from": "hud-templates/str-u00f6-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f8-1.pgm",
+      "from": "hud-templates/str-u00f8-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00f9-1.pgm",
+      "from": "hud-templates/str-u00f9-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00fa-1.pgm",
+      "from": "hud-templates/str-u00fa-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00fb-1.pgm",
+      "from": "hud-templates/str-u00fb-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00fc-1.pgm",
+      "from": "hud-templates/str-u00fc-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00fd-1.pgm",
+      "from": "hud-templates/str-u00fd-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00fe-1.pgm",
+      "from": "hud-templates/str-u00fe-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u00ff-1.pgm",
+      "from": "hud-templates/str-u00ff-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0152-1.pgm",
+      "from": "hud-templates/str-u0152-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0153-1.pgm",
+      "from": "hud-templates/str-u0153-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u2019-1.pgm",
+      "from": "hud-templates/str-u2019-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0023-1.pgm",
+      "from": "hud-templates/str-u0023-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0026-1.pgm",
+      "from": "hud-templates/str-u0026-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0028-1.pgm",
+      "from": "hud-templates/str-u0028-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0029-1.pgm",
+      "from": "hud-templates/str-u0029-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u002b-1.pgm",
+      "from": "hud-templates/str-u002b-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u003a-1.pgm",
+      "from": "hud-templates/str-u003a-1.pgm",
+      "mode": "0644"
+    },
+    {
+      "path": "hud-templates/str-u0040-1.pgm",
+      "from": "hud-templates/str-u0040-1.pgm",
+      "mode": "0644"
+    }
+  ],
+  "units": [
+    {
+      "name": "bcs-nav-map.socket",
+      "from": "systemd/bcs-nav-map.socket"
+    },
+    {
+      "name": "bcs-nav-map.service",
+      "from": "systemd/bcs-nav-map.service"
+    },
+    {
+      "name": "bcs-nav-map-patchd.service",
+      "from": "systemd/bcs-nav-map-patchd.service"
+    },
+    {
+      "name": "bcs-nav-map-boot.service",
+      "from": "systemd/bcs-nav-map-boot.service",
+      "runsInSafeMode": true
+    },
+    {
+      "name": "bcs-nav-map-aa-boot.service",
+      "from": "systemd/bcs-nav-map-aa-boot.service",
+      "runsInSafeMode": true
+    },
+    {
+      "name": "bcs-nav-map-recovery.service",
+      "from": "systemd/bcs-nav-map-recovery.service",
+      "runsInSafeMode": true
+    },
+    {
+      "name": "bcs-nav-map-journal.service",
+      "from": "systemd/bcs-nav-map-journal.service"
+    },
+    {
+      "name": "bcs-nav-map-journal.timer",
+      "from": "systemd/bcs-nav-map-journal.timer"
+    },
+    {
+      "name": "bcs-nav-map-logs.socket",
+      "from": "systemd/bcs-nav-map-logs.socket"
+    },
+    {
+      "name": "bcs-nav-map-logs.service",
+      "from": "systemd/bcs-nav-map-logs.service"
+    },
+    {
+      "name": "bcs-nav-map-logs-fw.service",
+      "from": "systemd/bcs-nav-map-logs-fw.service"
+    },
+    {
+      "name": "bcs-nav-map-hudguide.service",
+      "from": "systemd/bcs-nav-map-hudguide.service"
+    },
+    {
+      "name": "bcs-nav-map-speedd.service",
+      "from": "systemd/bcs-nav-map-speedd.service"
+    }
+  ],
+  "enable": [
+    {
+      "unit": "bcs-nav-map.socket",
+      "target": "sockets.target"
+    },
+    {
+      "unit": "bcs-nav-map.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "bcs-nav-map-patchd.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "bcs-nav-map-boot.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "bcs-nav-map-aa-boot.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "bcs-nav-map-recovery.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "bcs-nav-map-journal.timer",
+      "target": "timers.target"
+    },
+    {
+      "unit": "bcs-nav-map-logs.socket",
+      "target": "sockets.target"
+    },
+    {
+      "unit": "bcs-nav-map-hudguide.service",
+      "target": "multi-user.target"
+    },
+    {
+      "unit": "bcs-nav-map-speedd.service",
+      "target": "multi-user.target"
+    }
+  ],
+  "dropins": [
+    {
+      "unit": "var-opt-ro.service",
+      "name": "50-bcs-nav-map.conf",
+      "from": "systemd/var-opt-ro.service.d/50-bcs-nav-map.conf"
+    },
+    {
+      "unit": "carplay.service",
+      "name": "50-bcs-nav-map.conf",
+      "from": "systemd/carplay.service.d/50-bcs-nav-map.conf"
+    },
+    {
+      "unit": "aapd.service",
+      "name": "50-bcs-nav-map.conf",
+      "from": "systemd/aapd.service.d/50-bcs-nav-map.conf"
+    }
+  ],
+  "recmgr": [
+    "carplay",
+    "aapd",
+    "bcs-nav-map",
+    "bcs-nav-map-patchd",
+    "bcs-nav-map-boot",
+    "bcs-nav-map-aa-boot",
+    "bcs-nav-map-recovery",
+    "bcs-nav-map-capture",
+    "bcs-nav-map-journal",
+    "bcs-nav-map-logs",
+    "bcs-nav-map-logs-fw",
+    "bcs-nav-map-hudguide",
+    "bcs-nav-map-speedd"
+  ],
+  "crashNames": [
+    "aapd"
+  ],
+  "restart": [
+    "bcs-nav-map.service",
+    "bcs-nav-map-patchd.service",
+    "bcs-nav-map-recovery.service",
+    "bcs-nav-map-journal.service"
+  ]
+}

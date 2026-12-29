@@ -1,0 +1,351 @@
+{
+  "id": "bcs-cluster-d",
+  "kind": "tool",
+  "version": "1.39.1",
+  "license": "GPL-3.0-or-later",
+  "title": "BCS CLUSTER service",
+  "description": "The car side of BCS CLUSTER: its themes on the instrument cluster and the head-up display from the start of the head unit on, before the apps are there. Listens to the car only, draws through bcs-nav-render. Controlled by the BCS CLUSTER app over /run/bcs-cluster-d/ctl.sock",
+  "requires": {
+    "mgu-deploy": "0.8.35",
+    "bcs-nav-render": "0.10.0"
+  },
+  "uninstallable": true,
+  "mguHmi": [
+    "ID7"
+  ],
+  "files": [
+    {
+      "path": "clusterd.js",
+      "from": "clusterd.js",
+      "mode": "0644"
+    },
+    {
+      "path": "signals.js",
+      "from": "signals.js",
+      "mode": "0644"
+    },
+    {
+      "path": "component.json",
+      "from": "component.json",
+      "mode": "0644"
+    },
+    {
+      "path": "check.sh",
+      "from": "check.sh",
+      "mode": "0755"
+    },
+    {
+      "path": "app/anya.js",
+      "from": "../../apps/bcs_cluster_theme/anya.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/anya_controller.js",
+      "from": "../../apps/bcs_cluster_theme/anya_controller.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_anya.js",
+      "from": "../../apps/bcs_cluster_theme/art_anya.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_anya_light.js",
+      "from": "../../apps/bcs_cluster_theme/art_anya_light.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_black_unit_01.pack",
+      "from": "../../apps/bcs_cluster_theme/art_black_unit_01.pack",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_id7_m.js",
+      "from": "../../apps/bcs_cluster_theme/art_id7_m.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_mroad.js",
+      "from": "../../apps/bcs_cluster_theme/art_mroad.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_msport.js",
+      "from": "../../apps/bcs_cluster_theme/art_msport.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_neon.js",
+      "from": "../../apps/bcs_cluster_theme/art_neon.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_neon.pack",
+      "from": "../../apps/bcs_cluster_theme/art_neon.pack",
+      "mode": "0644"
+    },
+    {
+      "path": "app/art_pocket.js",
+      "from": "../../apps/bcs_cluster_theme/art_pocket.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/black_unit_01.js",
+      "from": "../../apps/bcs_cluster_theme/black_unit_01.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/car.js",
+      "from": "../../apps/bcs_cluster_theme/car.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/character.js",
+      "from": "../../apps/bcs_cluster_theme/character.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/character_anya.js",
+      "from": "../../apps/bcs_cluster_theme/character_anya.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/cluster_render_client.js",
+      "from": "../../apps/bcs_cluster_theme/cluster_render_client.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/cluster_render_text.js",
+      "from": "../../apps/bcs_cluster_theme/cluster_render_text.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/data.js",
+      "from": "../../apps/bcs_cluster_theme/data.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/engine.js",
+      "from": "../../apps/bcs_cluster_theme/engine.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/feeds.js",
+      "from": "../../apps/bcs_cluster_theme/feeds.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_black.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_black.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_data.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_data.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_id7m.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_id7m.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_mroad.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_mroad.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_msport.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_msport.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_neon.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_neon.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/fonts_pocket.js",
+      "from": "../../apps/bcs_cluster_theme/fonts_pocket.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/glide.js",
+      "from": "../../apps/bcs_cluster_theme/glide.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/hud_designs.js",
+      "from": "../../apps/bcs_cluster_theme/hud_designs.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/hud_scene.js",
+      "from": "../../apps/bcs_cluster_theme/hud_scene.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/id7_m.js",
+      "from": "../../apps/bcs_cluster_theme/id7_m.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/image_decode.js",
+      "from": "../../apps/bcs_cluster_theme/image_decode.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/jpeg_decoder.js",
+      "from": "../../apps/bcs_cluster_theme/jpeg_decoder.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/license.js",
+      "from": "../../apps/bcs_cluster_theme/license.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/link.js",
+      "from": "../../apps/bcs_cluster_theme/link.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/mark_start.js",
+      "from": "../../apps/bcs_cluster_theme/mark_start.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/media_tracker.js",
+      "from": "../../apps/bcs_cluster_theme/media_tracker.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/mesh_black_unit_01.js",
+      "from": "../../apps/bcs_cluster_theme/mesh_black_unit_01.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/model.js",
+      "from": "../../apps/bcs_cluster_theme/model.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/mroad.js",
+      "from": "../../apps/bcs_cluster_theme/mroad.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/msport.js",
+      "from": "../../apps/bcs_cluster_theme/msport.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/neon.js",
+      "from": "../../apps/bcs_cluster_theme/neon.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/parts.js",
+      "from": "../../apps/bcs_cluster_theme/parts.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/pocket.js",
+      "from": "../../apps/bcs_cluster_theme/pocket.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/rev_test.js",
+      "from": "../../apps/bcs_cluster_theme/rev_test.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/scene.js",
+      "from": "../../apps/bcs_cluster_theme/scene.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/shaders.js",
+      "from": "../../apps/bcs_cluster_theme/shaders.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/shiftfx.js",
+      "from": "../../apps/bcs_cluster_theme/shiftfx.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/someip_schema.js",
+      "from": "../../apps/bcs_cluster_theme/someip_schema.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/start.js",
+      "from": "../../apps/bcs_cluster_theme/start.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/stop.js",
+      "from": "../../apps/bcs_cluster_theme/stop.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/theme_link.js",
+      "from": "../../apps/bcs_cluster_theme/theme_link.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/themes.js",
+      "from": "../../apps/bcs_cluster_theme/themes.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/tube_now.js",
+      "from": "../../apps/bcs_cluster_theme/tube_now.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/tyre_car.js",
+      "from": "../../apps/bcs_cluster_theme/tyre_car.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/tyres.js",
+      "from": "../../apps/bcs_cluster_theme/tyres.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/welcome.js",
+      "from": "../../apps/bcs_cluster_theme/welcome.js",
+      "mode": "0644"
+    },
+    {
+      "path": "app/NOTICE",
+      "from": "../../apps/bcs_cluster_theme/NOTICE",
+      "mode": "0644"
+    },
+    {
+      "path": "LICENSE",
+      "from": "../../LICENSE",
+      "mode": "0644"
+    }
+  ],
+  "check": [
+    "check.sh"
+  ],
+  "units": [
+    {
+      "name": "bcs-cluster-d.service",
+      "from": "systemd/bcs-cluster-d.service"
+    }
+  ],
+  "enable": [
+    {
+      "unit": "bcs-cluster-d.service",
+      "target": "multi-user.target"
+    }
+  ],
+  "restart": [
+    "bcs-cluster-d.service"
+  ]
+}

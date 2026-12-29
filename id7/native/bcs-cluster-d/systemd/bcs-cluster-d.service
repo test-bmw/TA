@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=bcs-cluster-d: BCS Cluster's gauges on the instrument cluster and the HUD, from the start of the head unit on
+RequiresMountsFor=/var/opt
+Wants=bcs-nav-render.socket
+After=local-fs.target bcs-nav-render.socket
+# one that keeps falling over is left alone after a while; the app then draws by itself (link.js)
+StartLimitIntervalSec=120
+StartLimitBurst=8
+
+[Service]
+# hmi_5000: the user the car gives its signals to (as bcs-nav-map-speedd); tm_oap_app: bcs-nav-render's, bcs-nav-d's and our own socket
+User=hmi_5000
+Group=hmi_5000
+SupplementaryGroups=tm_oap_app
+ExecStartPre=-+/bin/sh -c 'mkdir -p /var/opt/bcs-cluster-d/state && chown hmi_5000:hmi_5000 /var/opt/bcs-cluster-d/state && chmod 0700 /var/opt/bcs-cluster-d/state'
+ExecStart=/usr/bin/node /var/opt/bcs-cluster-d/current/clusterd.js
+RuntimeDirectory=bcs-cluster-d
+RuntimeDirectoryMode=0755
+Slice=standard.slice
+MemoryLimit=320M
+NoNewPrivileges=yes
+ProtectHome=yes
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+LimitCORE=1
+
+[Install]
+WantedBy=multi-user.target

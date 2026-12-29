@@ -1,0 +1,353 @@
+{
+  "id": "bcs_youtube",
+  "title": "BCS TUBE",
+  "description": "BCS TUBE by BCS Automotive Solutions. Video in the car: an unofficial client for YouTube. Your Home, Subscriptions, Watch later, History and playlists (signed in on the car), search, channels and chapters; the sound through the car's media player, the picture only while parked (a podcast view while driving). Needs the bcs-youtube-d tool.",
+  "version": "1.0.23",
+  "license": "GPL-3.0-or-later",
+  "vendor": "custom",
+  "loggingId": "OAA6",
+  "iconGlyph": "YT",
+  "signals": {
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs"
+    },
+    "de.bmw.infotainment.vehicle.CDS": {
+      "statusBattery2": "rs"
+    },
+    "de.bmw.infotainment.controlelements.SteeringWheelPushButton": {
+      "statusSearchSwitch1": "rs",
+      "_optional": "the steering wheel's next / previous"
+    },
+    "de.bmw.infotainment.controlelements.FrontCCU": {
+      "ccsControlTouchCCU": "w",
+      "_optional": "touch mode on the controller's touchpad while BCS TUBE shows (two fingers scroll)"
+    },
+    "de.bmw.infotainment.ControllerElements": {
+      "ZBETouchFrontSide": "rs"
+    },
+    "org.genivi.am.commandinterface.CommandControl": {
+      "_instances": "1",
+      "_methods": [
+        "getListMainSinks",
+        "getListMainSinkSoundProperties"
+      ],
+      "_broadcasts": [
+        "volumeChanged",
+        "sinkMuteStateChanged",
+        "mainSinkSoundPropertyChanged",
+        "sinkNotification"
+      ]
+    }
+  },
+  "screens": [
+    {
+      "name": "VIEW",
+      "kind": "canvas",
+      "title": "BCS TUBE",
+      "hmi": false,
+      "fill": true,
+      "bg": "#0f0f0f",
+      "buttons": [
+        [
+          "BTN_PLAY",
+          "Play"
+        ],
+        [
+          "BTN_RW",
+          "-10 s"
+        ],
+        [
+          "BTN_FF",
+          "+10 s"
+        ],
+        [
+          "BTN_LIST",
+          "Player"
+        ],
+        [
+          "BTN_FIND",
+          "Search"
+        ]
+      ]
+    },
+    {
+      "name": "MAIN",
+      "kind": "menu",
+      "title": "BCS TUBE search",
+      "settings": true,
+      "items": [
+        [
+          "button",
+          "BTN_SEARCH",
+          "Search"
+        ],
+        [
+          "text",
+          "MAIN_INFO",
+          ""
+        ],
+        [
+          "button",
+          "BTN_NOW",
+          "Now playing"
+        ],
+        [
+          "button",
+          "BTN_CLOSE",
+          "Close video"
+        ],
+        [
+          "button",
+          "BTN_REPEAT",
+          "Repeat off"
+        ],
+        [
+          "button",
+          "BTN_RESULTS",
+          "Results"
+        ],
+        [
+          "button",
+          "BTN_HOME",
+          "Home"
+        ],
+        [
+          "button",
+          "BTN_SUBS",
+          "Subscriptions"
+        ],
+        [
+          "button",
+          "BTN_WL",
+          "Watch later"
+        ],
+        [
+          "button",
+          "BTN_PL",
+          "Playlists"
+        ],
+        [
+          "button",
+          "BTN_HIST",
+          "History"
+        ],
+        [
+          "button",
+          "BTN_LIB",
+          "Library"
+        ],
+        [
+          "button",
+          "BTN_S1",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S2",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S3",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S4",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S5",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S6",
+          ""
+        ],
+        [
+          "button",
+          "BTN_ACCOUNT",
+          "Sign in"
+        ],
+        [
+          "button",
+          "BTN_HEALTH",
+          "Health check"
+        ],
+        [
+          "button",
+          "BTN_REMOTE",
+          "Phone remote"
+        ],
+        [
+          "button",
+          "BTN_LOGS",
+          "Send logs to the developer"
+        ],
+        [
+          "text",
+          "MAIN_SB",
+          "Skip data: SponsorBlock (sponsor.ajay.app), CC BY-NC-SA 4.0"
+        ]
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "language",
+      "label": "Language",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto"
+        ],
+        [
+          "en",
+          "English"
+        ],
+        [
+          "fr",
+          "Français"
+        ],
+        [
+          "nl",
+          "Nederlands"
+        ],
+        [
+          "de",
+          "Deutsch"
+        ],
+        [
+          "es",
+          "Español"
+        ],
+        [
+          "it",
+          "Italiano"
+        ],
+        [
+          "pt",
+          "Português"
+        ],
+        [
+          "pl",
+          "Polski"
+        ],
+        [
+          "ru",
+          "Русский"
+        ],
+        [
+          "zh-CN",
+          "中文"
+        ],
+        [
+          "ko",
+          "한국어"
+        ]
+      ]
+    },
+    {
+      "key": "picture",
+      "label": "Picture size",
+      "type": "choice",
+      "default": "fit",
+      "options": [
+        [
+          "fit",
+          "Fit: the whole picture, black bars at the sides"
+        ],
+        [
+          "stretch",
+          "Stretch: the whole picture over the whole screen"
+        ],
+        [
+          "fill",
+          "Fill: as wide as the screen, top and bottom cut"
+        ]
+      ],
+      "reset": 1
+    },
+    {
+      "key": "quality",
+      "label": "Video quality",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto (720p on Wi-Fi, 480p on phone data)"
+        ],
+        [
+          "1080",
+          "1080p (most data)"
+        ],
+        [
+          "720",
+          "720p"
+        ],
+        [
+          "480",
+          "480p (less data)"
+        ],
+        [
+          "360",
+          "360p (least data)"
+        ]
+      ]
+    },
+    {
+      "key": "repeat",
+      "label": "Repeat: play the video again when it ends",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "skip_ads",
+      "label": "Skip ads (sponsors, self-promotion, reminders, intros)",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "video_driving",
+      "label": "Video while driving (passengers; the car must be coded for video in motion)",
+      "type": "bool",
+      "default": true,
+      "reset": 1
+    },
+    {
+      "key": "shorts",
+      "label": "Show Shorts",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "battery",
+      "label": "Parked: pause when the 12 V battery is under",
+      "type": "choice",
+      "default": "65",
+      "options": [
+        [
+          "60",
+          "60 %"
+        ],
+        [
+          "65",
+          "65 %"
+        ],
+        [
+          "70",
+          "70 %"
+        ],
+        [
+          "0",
+          "Never"
+        ]
+      ]
+    }
+  ]
+}
