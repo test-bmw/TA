@@ -10,7 +10,7 @@
 set -eu
 : "${MGU_STORE:?set MGU_STORE to a clone of github.com/robertnisipeanu/mgu-store (its deploy/mgu-install.js writes the stick)}"
 out=$1; id7=$2; id8=$3
-BASE=https://github.com/coffeexcoding-MY/TA/releases/download
+BASE=https://github.com/test-bmw/TA/releases/download
 mkdir -p "$out"
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/bcs-usb.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
