@@ -13,8 +13,8 @@ store.json, id7.json, id8.json and nav.json instead of the published lists.
 """
 import argparse, json, os, re, sys, urllib.parse, urllib.request
 
-STORE = 'https://github.com/coffeexcoding-MY/T/releases/download/catalog/catalog.json'
-HERE = 'https://github.com/coffeexcoding-MY/TA/releases/download/%s/'
+STORE = 'https://github.com/test-bmw/T/releases/download/catalog/catalog.json'
+HERE = 'https://github.com/test-bmw/TA/releases/download/%s/'
 TAGS = ('id7', 'id8', 'nav')
 STORE_ID, STORE_TITLE = 'bcs_store', 'BCS STORE'
 # any Store that brings BCS Tools will do: a newer one is not demanded, or a car whose Store updates from elsewhere could not install the app
