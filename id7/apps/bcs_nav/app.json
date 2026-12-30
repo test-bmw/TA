@@ -1,0 +1,86 @@
+{
+  "id": "bcs_nav",
+  "title": "BCS NAV",
+  "description": "BCS NAV by BCS Automotive Solutions: your phone's navigation map (CarPlay: Waze, Google Maps, Apple Maps; Android Auto: Google Maps) on the instrument cluster and the head-up display, normal or full size between the dials, with the next turn and the arrival time; or BCS TUBE's picture there while parked. Needs the bcs-nav-d tool and Maps on cluster (waze-on-cluster, cluster-render).",
+  "version": "1.8.41",
+  "license": "GPL-3.0-or-later",
+  "vendor": "custom",
+  "loggingId": "BCSN",
+  "iconGlyph": "NV",
+  "startType": "autostart",
+  "signals": {
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs"
+    },
+    "de.bmw.infotainment.KombiIF": {
+      "_optional": "the BC button (the cluster's selection), average consumption, range, total mileage",
+      "statusKombiSelection": "rs",
+      "statusRangeTankStatus": "rs",
+      "statusBordcomputerAverage": "rs"
+    },
+    "de.bmw.infotainment.vehicle.CDS2": {
+      "_optional": "the G-force page",
+      "statusLongitudinalAccelerationMassCenter": "rs",
+      "statusLateralAccelerationMassCenter": "rs"
+    },
+    "de.bmw.infotainment.vehicle.CDS": {
+      "_optional": "engine speed, oil and coolant temperature",
+      "statusEngineSpeed2": "rs",
+      "statusEngineTemperature": "rs"
+    },
+    "de.bmw.infrastructure.VehicleInformation": {
+      "_optional": "the gear page: selector and gear",
+      "statusGearboxDrive": "s",
+      "DataPowerTrain2": "s"
+    },
+    "de.bmw.infotainment.misc.MDrive": {
+      "_optional": "the gear page: the S / M program",
+      "dataDisplayGearbox": "s"
+    },
+    "de.bmw.body.Light": {
+      "_optional": "the BC button where the cluster's selection is not read",
+      "IndicatorSteeringColumn": "s"
+    },
+    "de.bmw.infotainment.drivingexcitement.FES": {
+      "_optional": "crankshaft torque (power page), driving mode",
+      "statusFESVehicleDynamicSwitchHMI": "rs",
+      "statusActualValueTorque2": "rs"
+    },
+    "de.bmw.infotainment.vehicle.TPMS": {
+      "_optional": "tire pressures, temperatures and targets for smart alerts",
+      "statusTyreTemperature": "rs",
+      "statusTyrePressure": "rs",
+      "statusTargetTyrePressure": "rs"
+    },
+    "de.bmw.infotainment.hmi.hmimediastate.HmiMediaState": {
+      "_optional": "active media title, artist, playback position, and JPEG/PNG album art across CarPlay/Bluetooth/USB/Radio",
+      "_instances": "HMI_CID",
+      "playerMetadata": "rs",
+      "mainMenuMetadata": "rs",
+      "trackProgress": "rs",
+      "coverArt": "rs"
+    },
+    "de.bmw.infotainment.entertainment.mediaplayer.MediaPlayer": {
+      "_optional": "CarPlay, Bluetooth, USB, and Android Auto play/pause state, live metadata/lyrics, cover file path, and playback time",
+      "_instances": "*",
+      "currentItemMetadata": "rs",
+      "currentItemTime": "rs",
+      "playerState": "rs"
+    },
+    "de.bmw.infotainment.vehicle.Vehicle": {
+      "_optional": "the tyre temperatures' unit",
+      "statusNewCurrentUnitsStatusExt": "rs"
+    }
+  },
+  "screens": [
+    {
+      "name": "VIEW",
+      "kind": "canvas",
+      "title": "BCS NAV",
+      "hmi": false,
+      "fill": true,
+      "bg": "#0f0f0f"
+    }
+  ],
+  "settings": []
+}
