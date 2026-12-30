@@ -1,6 +1,6 @@
 # Builds BCS YouTube for iDrive 7 and/or iDrive 8 and publishes the GitHub releases the BCS Store reads:
-#   https://github.com/coffeexcoding-MY/TA/releases/download/id7/catalog.json
-#   https://github.com/coffeexcoding-MY/TA/releases/download/id8/catalog.json
+#   https://github.com/test-bmw/TA/releases/download/id7/catalog.json
+#   https://github.com/test-bmw/TA/releases/download/id8/catalog.json
 # Run it from the Actions tab: "Build and release BCS YouTube" -> Run workflow.
 # publish = false only builds and keeps the files as a workflow artifact (to look at before cars can get them).
 name: Build and release BCS YouTube
@@ -50,7 +50,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg file python3.12 >/dev/null
-          git clone --depth 1 https://github.com/coffeexcoding-MY/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
+          git clone --depth 1 https://github.com/test-bmw/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
           echo "MGU_STORE=$RUNNER_TEMP/app-store/bcs-tools" >> "$GITHUB_ENV"
           echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: oap-sdk placeholder (the car links BMW's own; release.py strips it from the package)
@@ -113,7 +113,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg file >/dev/null
-          git clone --depth 1 https://github.com/coffeexcoding-MY/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
+          git clone --depth 1 https://github.com/test-bmw/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
           echo "MGU_STORE=$RUNNER_TEMP/app-store/bcs-tools" >> "$GITHUB_ENV"
           echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: ytdec (head-unit video decoder, built in Docker)
@@ -151,7 +151,7 @@ jobs:
           path: built
       - name: Stick folder
         run: |
-          git clone --depth 1 https://github.com/coffeexcoding-MY/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
+          git clone --depth 1 https://github.com/test-bmw/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
           id7=-; id8=-
           [ -f built/bcs-youtube-id7/catalog.json ] && id7=built/bcs-youtube-id7
           [ -f built/bcs-youtube-id8/catalog.json ] && id8=built/bcs-youtube-id8
