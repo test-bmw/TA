@@ -39,7 +39,7 @@ def key(c):
 def absolute(c, base):
     a = dict(c['artifact'])
     a['url'] = urllib.parse.urljoin(base, a['url'])
-    if not a['url'].startswith('https://github.com/coffeexcoding-MY/') or not re.fullmatch('[0-9a-f]{64}', a['sha256']) or not a['size'] > 0:
+    if not a['url'].startswith('https://github.com/test-bmw/') or not re.fullmatch('[0-9a-f]{64}', a['sha256']) or not a['size'] > 0:
         sys.exit('all_apps.py: %s: not a published BCS package: %s' % (c['id'], a))
     return dict(c, artifact=a)
 
