@@ -73,7 +73,7 @@ jobs:
           npm pack --silent node-linux-x64@8.16.2 --pack-destination "$RUNNER_TEMP" && mkdir -p "$RUNNER_TEMP/n8" && tar xzf "$RUNNER_TEMP"/node-linux-x64-8.16.2.tgz -C "$RUNNER_TEMP/n8"
           # skipped (license unlocked): "$RUNNER_TEMP/n8/package/bin/node" kit/tools/test_cluster.js   # the car's Node
           # skipped: "$RUNNER_TEMP/n8/package/bin/node" kit/tools/test_cluster_service.js
-          git clone --depth 1 https://github.com/coffeexcoding-MY/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the service
+          git clone --depth 1 https://github.com/test-bmw/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the service
           export MGU_STORE="$RUNNER_TEMP/app-store/bcs-tools"
           (cd native/bcs-cluster-d && node "$MGU_STORE/deploy/hu" artifact . --out dist)
           python3 tools/release_cluster.py --base "https://github.com/$GITHUB_REPOSITORY/releases/download/nav/"
@@ -96,7 +96,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq file >/dev/null
           rustup toolchain install 1.90.0 --profile minimal -c clippy
-          git clone --depth 1 https://github.com/coffeexcoding-MY/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
+          git clone --depth 1 https://github.com/test-bmw/T "$RUNNER_TEMP/app-store"     # BCS's own tools pack the kits
           echo "MGU_STORE=$RUNNER_TEMP/app-store/bcs-tools" >> "$GITHUB_ENV"
           echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
       - name: oap-sdk placeholder (the car links BMW's own; release strips it from the package)
