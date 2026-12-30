@@ -2,8 +2,8 @@
 """Lays out the BCS Store catalog of BCS NAV (iDrive 7) in dist/release-nav/: catalog.json, the app's OAP
 package (without node_modules/oap-sdk: the head unit makes it from an app already on the car), the tools bcs-nav-d,
 bcs-nav-map and bcs-nav-render (BCS's own forks of Robert Nisipeanu's waze-on-cluster and cluster-render, in
-this repository) and the icon. Upload every file as an asset of the GitHub release tagged `nav` of coffeexcoding-MY/TA; the Store
-reads https://github.com/coffeexcoding-MY/TA/releases/download/nav/catalog.json.
+this repository) and the icon. Upload every file as an asset of the GitHub release tagged `nav` of test-bmw/TA; the Store
+reads https://github.com/test-bmw/TA/releases/download/nav/catalog.json.
 
 Only mgu-deploy, mgu-render and mgu-inputgate (the Store's own base, as for BCS TUBE) come from another source.
 
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from release import strip_sdk, mark_uninstallable, artifact, sha256  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO, TAG, APP, TOOL = 'coffeexcoding-MY/TA', 'nav', 'bcs_nav', 'bcs-nav-d'
+REPO, TAG, APP, TOOL = 'test-bmw/TA', 'nav', 'bcs_nav', 'bcs-nav-d'
 FORKS = ('bcs-nav-map', 'bcs-nav-render')
 
 
