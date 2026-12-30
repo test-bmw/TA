@@ -6,7 +6,7 @@ Every package and icon is checked against its catalog's sha256; a file no catalo
 """
 import hashlib, json, os, shutil, sys
 
-BASE = 'https://github.com/coffeexcoding-MY/TA/releases/download/nav/'
+BASE = 'https://github.com/test-bmw/TA/releases/download/nav/'
 
 
 def main(out, dirs):
