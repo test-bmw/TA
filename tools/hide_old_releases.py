@@ -12,8 +12,8 @@ Stops before any change when an update list cannot be read or names a file that 
 The same file in test-bmw/T and test-bmw/TA. Test: tools/test_hide_old_releases.py"""
 import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
-LISTS = [('test-bmw/T', 'catalog'), ('test-bmw/T', 'tools'), ('test-bmw', 'catalog'),
-         ('test-bmw/TA', 'id7'), ('test-bmw/TA', 'id8'), ('test-bmw', 'nav')]     # what cars read
+LISTS = [('test-bmw/T', 'catalog'), ('test-bmw/T', 'tools'), ('test-bmw/TA', 'catalog'),
+         ('test-bmw/TA', 'id7'), ('test-bmw/TA', 'id8'), ('test-bmw/TA', 'nav')]     # what cars read
 RETIRED = ['nav-dev']                       # an old channel: its successor is private
 VERSION = re.compile(r'^v(\d+)\.(\d+)\.(\d+)$')
 PACKAGE = re.compile(r'\.(tgz|zip)$')

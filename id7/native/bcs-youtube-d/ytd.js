@@ -490,7 +490,7 @@ function hms(s) { return /^\d+(:\d{1,2}){1,2}$/.test(s) ? s.split(':').reduce((a
 // One TVHTML5 tileRenderer -> {id,title,channel,duration_s,meta}, or null when it is not a video (channels,
 // playlists). A short (reelWatchEndpoint) is a video with short:true: the app decides whether it shows them. A live
 // stream or an upcoming premiere (isLive) has live:true and no length.
-// meta: the texts of the second line, without its "鈥? and badges ("4K").
+// meta: the texts of the second line, without its "•" and badges ("4K").
 function tileItem(t) {
     const sel = t.onSelectCommand || {}, short = t.contentType === 'TILE_CONTENT_TYPE_SHORTS';
     const ep = short ? sel.reelWatchEndpoint : sel.watchEndpoint;
@@ -664,7 +664,7 @@ function playlistTiles(root) {
         seen[id] = true;
         const COUNT = /^(?:([\d.,\s]+)|no)\s+videos?$/i, n = texts.map((s) => COUNT.exec(s.trim())).filter(Boolean)[0];
         out.push({ id: id, title: title || id, count: n ? Number((n[1] || '0').replace(/[^\d]/g, '')) : null,
-            meta: texts.filter((s) => s && s.trim() !== '·' && !COUNT.test(s.trim())), thumb: thumb || null });
+            meta: texts.filter((s) => s && s.trim() !== '•' && !COUNT.test(s.trim())), thumb: thumb || null });
     };
     (function walk(o) {
         if (!o || typeof o !== 'object') return;
@@ -2574,7 +2574,7 @@ Daemon.prototype.comments = async function (id, sort) {
     }
     return this.emit({ ev: 'comments', id: id, sort: sort, items: k.items, count: k.count });
 };
-// `replies` {id, c, sort} -> replies{id, c, items} (comment c's first replies, 鈮?REPLIES_MAX, the comments' item
+// `replies` {id, c, sort} -> replies{id, c, items} (comment c's first replies, ≤ REPLIES_MAX, the comments' item
 // shape) or replies{id, c, error: none|offline|bad id}: the continuation the kept comments (of that sort) hold for
 // it, the comments asked again when they are gone. Kept with them
 Daemon.prototype.replies = async function (id, cid, sort) {
@@ -2657,7 +2657,7 @@ Daemon.prototype.setGeminiKey = function (k) {
 };
 // Gemini's text for a car screen: no markdown marks, bullets as "- ", at most SUMMARY_CHARS
 function plainSummary(t) {
-    return String(t).replace(/\r/g, '').split('\n').map((l) => l.replace(/^\s*#+\s*/, '').replace(/^\s*[*\u2022-]\s+/, '- ').replace(/\*\*|__|`/g, '').trimRight())
+    return String(t).replace(/\r/g, '').split('\n').map((l) => l.replace(/^\s*#+\s*/, '').replace(/^\s*[*•]\s+/, '- ').replace(/\*\*|__|`/g, '').trimRight())
         .join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, SUMMARY_CHARS);
 }
 // YouTube's own Ask (Gemini) on the signed-in account, as its TV app: /next carries the Ask panel's suggested chips
@@ -2696,7 +2696,7 @@ Daemon.prototype.askSummary = async function (id) {
     const text = askText(r.j), moments = askMoments(r.j);
     return text ? { text: text, moments: moments } : { error: 'failed' };
 };
-// the moments of an Ask answer, in time order: [{ms, text}] (鈮?MOMENTS_MAX, 鈮?100 characters each)
+// the moments of an Ask answer, in time order: [{ms, text}] (≤ MOMENTS_MAX, ≤ 100 characters each)
 const MOMENTS_MAX = 30;
 function askMoments(j) {
     return askBlocks(j).filter((b) => typeof b.ms === 'number').map((b) => ({ ms: b.ms, text: b.text.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim().slice(0, 100) }))
