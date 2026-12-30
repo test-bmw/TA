@@ -2,7 +2,7 @@
 """Lays out the MGU Store catalog of this repository in dist/release/: catalog.json, the app's OAP package
 (without node_modules/oap-sdk: the head unit makes it from an app already on the car), the tool kits (the service, Full-width touch),
 bcs-node22 (which bcs-youtube-d requires: mgu-apps' jap-node22 renamed) and the app icon. Upload every file of dist/release/ as an asset of the GitHub
-release tagged `id7` of coffeexcoding-MY/TA.
+release tagged `id7` of test-bmw/TA.
 
 jap-node22 is the JustAnotherPU/mgu-apps artifact byte for byte (same id, version, file), so this catalog installs
 RideTube on its own; it is never built here. It is taken from --node22 (a path or an https URL), by default the mgu-apps
@@ -19,7 +19,7 @@ release. For a private repository, list the assets' API URLs instead (docs/PUBLI
 import argparse, gzip, hashlib, io, json, os, re, shutil, sys, tarfile, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = 'coffeexcoding-MY/TA'     # (upstream: JustAnotherPU/ridetube)
+REPO = 'test-bmw/TA'     # (upstream: JustAnotherPU/ridetube)
 TAG = 'id7'                    # ID7 and ID8 share the repository: each has its own release tag
 APP = 'bcs_youtube'
 TOOLS = ('bcs-youtube-d', 'mgu-render-id7-touch')

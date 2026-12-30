@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from release import strip_sdk, artifact, sha256  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO, TAG, APP = 'coffeexcoding-MY/TA', 'engine', 'bcs_engine'
+REPO, TAG, APP = 'test-bmw/TA', 'engine', 'bcs_engine'
 
 
 def main():

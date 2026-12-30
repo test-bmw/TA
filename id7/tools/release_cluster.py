@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from release import strip_sdk, mark_uninstallable, artifact, sha256  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO, TAG, APP, RENDER = 'coffeexcoding-MY/TA', 'cluster', 'bcs_cluster_theme', '0.10.0'   # RENDER: the oldest it was tested with
+REPO, TAG, APP, RENDER = 'test-bmw/TA', 'cluster', 'bcs_cluster_theme', '0.10.0'   # RENDER: the oldest it was tested with
 TOOL = 'bcs-cluster-d'
 
 

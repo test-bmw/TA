@@ -6,7 +6,7 @@ ids that are built anew. Each file is checked against the list's sha256, so what
 """
 import hashlib, json, os, shutil, sys, urllib.request
 
-BASE = 'https://github.com/coffeexcoding-MY/TA/releases/download/nav/'
+BASE = 'https://github.com/test-bmw/TA/releases/download/nav/'
 
 
 def get(name):
